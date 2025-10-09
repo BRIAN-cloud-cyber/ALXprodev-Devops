@@ -1,0 +1,19 @@
+#!/bin/bash
+API_URL="https://pokeapi.co/api/v2/pokemon/pikachu"
+RESPONSE_FILE="data.json"
+ERRORFILE="error.txt"
+
+# making request and checking status
+
+status_code=$(curl -s -o "${RESPONSE_FILE}" -w "%{http_code}" "API_URL")
+
+
+#------checking status-------
+if [ "$status_code" -eq 200 ]; then
+	echo "data successfully saved to $RESPONSE_FILE"
+
+else
+	echo "request failed with status code $status_code" >> "$ERRORFILE"
+	echo "error logged to $ERRORFILE"
+
+fi 
