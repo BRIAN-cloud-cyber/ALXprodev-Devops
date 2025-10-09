@@ -5,7 +5,7 @@ ERRORFILE="errors.txt"
 
 # making request and checking status
 
-status_code=$(curl -s -o "${RESPONSE_FILE}" -w "%{http_code}" "API_URL")
+status_code=$(curl -s -o ./data.json -w "%{http_code}" "API_URL")
 
 
 #------checking status-------
