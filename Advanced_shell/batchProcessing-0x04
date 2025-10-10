@@ -18,4 +18,11 @@ fetch_pokemon() {
 		rm -f "$output" # deletes incomplete file
 
 	fi 
-} 
+}
+
+for name in "${POKEMONS[@]}";do
+	fetch_pokemon "$name" &
+done
+wait
+echo "all downloads completed!"
+
