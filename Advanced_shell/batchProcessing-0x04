@@ -1,5 +1,5 @@
 #!bin/bash
-POKEMONS=("bulbasaur" "ivysaur" "venusaur" "charmander" "charmeleon")
+jobs=("bulbasaur" "ivysaur" "venusaur" "charmander" "charmeleon")
 DATA_DIR="data_parallel"
 ERROR_FILE="error_parallel.log"
 mkdir -p "$DATA_DIR" >"$ERROR_FILE"
@@ -20,9 +20,10 @@ fetch_pokemon() {
 	fi 
 }
 
-for name in "${POKEMONS[@]}";do
+for name in "${jobs[@]}";do
 	fetch_pokemon "$name" &
 done
 wait
 echo "all downloads completed!"
 
+kill $jobs 
