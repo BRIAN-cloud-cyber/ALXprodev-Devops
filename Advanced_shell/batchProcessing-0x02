@@ -1,0 +1,18 @@
+#!/bin/bash
+POKEMONS=("bulbasaur" "ivysaur" "venusaur" "charmander" "charmeleon" ) # bash array of names 
+API_URL="https://pokeapi.co/api/v2/pokemon" #base url
+for POKEMON in "${POKEMONS[@]}";do
+	# ${POKEMONS[@]} expands the array into a list 
+	echo "fetching data for $POKEMON..."
+	curl -s -o "${POKEMONS}.json " "${API_URL}/${POKEMON}" #"${API_URL}/${POKEMONS},combining base with end point
+if [ $? -eq 0];then  # $? checks the exit status
+	echo "saved ${POKEMON}.json successfully."
+else 
+	echo "Error fetching $POKEMON."
+fi
+
+sleep 2 #delay of 2 seconds
+done
+
+
+
