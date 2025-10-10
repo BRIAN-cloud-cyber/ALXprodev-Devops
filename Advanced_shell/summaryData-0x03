@@ -52,6 +52,6 @@ weight:%.2kg\n",avg_h,avg_w; }}
 
 ' "$OUT_CSV"
 
-
+sed 's/\b
 
 
