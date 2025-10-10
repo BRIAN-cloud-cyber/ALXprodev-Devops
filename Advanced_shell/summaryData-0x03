@@ -1,0 +1,57 @@
+#!/bin/bash
+set -o errexit -o nounset # fail fast on unset
+shopt -s nullglob
+
+# check dependencies
+
+if ! command -v jq >/dev/null 2 >$1;then
+	echo "ERROR:jq is not installed.Install with 'sudo apt install jq ' or ' pkg install jq(termux)." >$2
+	exit 1
+fi
+
+OUT_CSV= " pokemon_report.csv"
+echo "name,height_m,weight_kg" > "$OUT_CSV"
+
+# find all json files in the current dir
+
+json_files=( *.json)
+
+if [ ${#json_files[@]} -eq 0 ];then
+	echo "No .json files found in $(pwd).Place your pokemon JSON files here and re-run." >$2
+	continue
+fi
+
+# extract and convert units (height:dm -> m ;weight:hg->kg
+# we use jq to produce a single CSV-safe line:name,height_m,weight_kg
+# The filter below safely handles strings and numeric division in jq.
+
+csv_line=$(jq -r .'as $ x | "\($x.name),\($x.height/10),\($x.weight_kg/10)"'"$file" 2>/dev/null)\ || { echo "jq failed on $file" >&2;continue;}
+echo " $csv_line" >> " $OUT_CSV"
+echo " appended: $file -> $OUT_CSV"
+
+
+
+echo
+echo "CSV created:$OUT_CSV"
+echo "contents (first 10 lines):"
+head -n 10 "$OUT_CSV"
+
+# now calculate average using awk (skip header)
+awk -F,'
+NR>1 { sumh+=$2;
+sumw+=$3;
+count +=1;}
+END { if ( count == 0 ) { print "No data rows to calculate averages.";
+exit;
+
+avg_h= sumh/count;
+avg_h= sumh/count;
+
+printf "average height: %.2fm\nAverage
+weight:%.2kg\n",avg_h,avg_w; }}
+
+' "$OUT_CSV"
+
+
+
+
