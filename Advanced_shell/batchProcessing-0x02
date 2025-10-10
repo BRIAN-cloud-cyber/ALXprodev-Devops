@@ -1,18 +1,38 @@
 #!/bin/bash
 POKEMONS=("bulbasaur" "ivysaur" "venusaur" "charmander" "charmeleon" ) # bash array of names 
 API_URL="https://pokeapi.co/api/v2/pokemon" #base url
+ERROR_FILE="error.txt"
 for POKEMON in "${POKEMONS[@]}";do
+
+	retries=0
+	max_retries=3
+	success=false
+
+while [ $retries -lt $max_retries];do
+	response=$(curl -s -o"{POKEMONS}".json -w"%{http_code}" "API_URL"
 	# ${POKEMONS[@]} expands the array into a list 
-	echo "fetching data for $POKEMON..."
-	curl -s -o "${POKEMONS}.json " "${API_URL}/${POKEMON}" #"${API_URL}/${POKEMONS},combining base with end point
-if [ $? -eq 0];then  # $? checks the exit status
+	
+	
+	if [ $"response" -eq 200];then  # $? checks the exit status
 	echo "saved ${POKEMON}.json successfully."
+	success=true
+	break
+
 else 
 	echo "Error fetching $POKEMON."
+	retries=$((retries+1))
 fi
 
 sleep 2 #delay of 2 seconds
 done
+
+if ["$success" =false];then
+	echo "$max_retries attempts" >> "ERROR_FILE"
+fi
+done
+
+
+
 
 
 
