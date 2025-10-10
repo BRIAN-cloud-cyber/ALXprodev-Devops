@@ -1,0 +1,21 @@
+#!bin/bash
+POKEMONS=("bulbasaur" "ivysaur" "venusaur" "charmander" "charmeleon")
+DATA_DIR="data_parallel"
+ERROR_FILE="error_parallel.log"
+mkdir -p "$DATA_DIR" >"$ERROR_FILE"
+
+fetch_pokemon() {
+	local name= $1
+	local
+	url="https://pokeapi.co/api/v2/pokemon/${name}"
+	local output="${DATA_DIR}/${name}.json"
+	response=$(curl -s -o "output" -w "%{http_code}" "url")
+
+	if ["$response" -eq 200];then
+		echo"successfully fetched $name"
+	else 
+		echo"failed to fetch $name (HTTP $response)" >> "$ERROR_FILE"
+		rm -f "$output" # deletes incomplete file
+
+	fi 
+} 
